@@ -81,13 +81,13 @@ jobs:
 
       - name: Check for console.logs
         run: |
-          if grep -r "console.log" apps/web/app apps/web/components apps/web/hooks apps/web/lib apps/web/providers apps/web/scripts apps/web/test-utils apps/web/utils apps/web/proxy.ts --exclude-dir=__tests__ --exclude-dir=e2e; then
+          if grep -r "console.log" apps/web/app apps/web/components apps/web/hooks apps/web/lib apps/web/providers apps/web/scripts apps/web/test-utils apps/web/utils --exclude-dir=__tests__ --exclude-dir=e2e; then
             echo "::warning::Found console.log statements in source code"
           fi
 
       - name: Check for TODO comments
         run: |
-          if grep -r "TODO\|FIXME\|HACK" apps/web/app apps/web/components apps/web/hooks apps/web/lib apps/web/providers apps/web/scripts apps/web/test-utils apps/web/utils apps/web/proxy.ts; then
+          if grep -r "TODO\|FIXME\|HACK" apps/web/app apps/web/components apps/web/hooks apps/web/lib apps/web/providers apps/web/scripts apps/web/test-utils apps/web/utils; then
             echo "::warning::Found TODO/FIXME/HACK comments in source code"
           fi
 
@@ -153,7 +153,7 @@ jobs:
 
       - name: Check for any type usage
         run: |
-          if grep -r ": any" apps/web/app apps/web/components apps/web/hooks apps/web/lib apps/web/providers apps/web/utils apps/web/test-utils apps/web/proxy.ts --exclude-dir=__tests__ --exclude-dir=e2e; then
+          if grep -r ": any" apps/web/app apps/web/components apps/web/hooks apps/web/lib apps/web/providers apps/web/utils apps/web/test-utils --exclude-dir=__tests__ --exclude-dir=e2e; then
             echo "::warning::Found 'any' type usage in TypeScript files"
           fi
 
