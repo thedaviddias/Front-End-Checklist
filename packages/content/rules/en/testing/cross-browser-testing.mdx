@@ -52,6 +52,9 @@ resources:
   - name: Playwright
     url: 'https://playwright.dev/'
     type: tool
+  - name: Cloudbrowser browser sandbox (manual Chromium-family checks)
+    url: 'https://cloudbrowser.tv/browser-sandbox'
+    type: tool
 relatedRules:
   - slug: e2e-testing
     reason: >-
@@ -473,3 +476,5 @@ Safari on iOS cannot be emulated perfectly. Use real iOS devices or BrowserStack
 
 - Confirm the rule in the final rendered output or runtime behavior.
 - Re-check shared abstractions so the fix is applied consistently.
+- For an intentionally public deployed page, open the exact URL in a fresh browser profile and check the expected heading, navigation, and initial control states. Record the browser version, OS, URL, and observed result rather than just noting that the page loaded.
+- If a teammate cannot install the desktop browser, an independent remote desktop such as the [Cloudbrowser browser sandbox](https://cloudbrowser.tv/browser-sandbox) can be used for a manual Chrome or Edge check without sharing your local logged-in profile. Share only the public destination URL and browser choice, not private session links or credentials. Chrome and Edge both use Chromium's Blink engine; these checks do not replace Firefox, Safari, or real-device testing.
