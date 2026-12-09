@@ -180,7 +180,7 @@ function buildTools(): Anthropic.Tool[] {
 function supportsEffort(provider: ProviderName, model: string): boolean {
   return provider === 'anthropic'
     ? !model.startsWith('claude-haiku')
-    : model === 'MiniMax-M3.1-Flash'
+    : model === 'MiniMax-M4' || model === 'MiniMax-M3.1-Flash'
 }
 
 /**
