@@ -13,7 +13,8 @@
  *   pnpm mcp:eval-tools -- --only confusable --trials 5
  *   pnpm mcp:eval-tools -- --min-pass-hat-k 0.9             # exit 1 below threshold
  *
- * Needs Anthropic credentials (ANTHROPIC_API_KEY or an `ant auth login` profile).
+ * MiniMax evaluations require MINIMAX_API_KEY. Anthropic evaluations accept
+ * ANTHROPIC_API_KEY or an `ant auth login` profile.
  * Every non-dry run spends API credits; the dry run prints the request count first.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -403,9 +404,13 @@ async function main(): Promise<void> {
     (options.provider === 'minimax' ? process.env.MINIMAX_BASE_URL : undefined) ??
     providerConfig.baseURLs?.[options.region ?? 'global']
   const apiKey = process.env[providerConfig.apiKeyEnv]
+  if (options.provider === 'minimax' && !apiKey?.trim()) {
+    throw new Error('Set MINIMAX_API_KEY to run a MiniMax evaluation.')
+  }
   const client = new Anthropic({
     maxRetries: 4,
     ...(apiKey ? { apiKey } : {}),
+    ...(options.provider === 'minimax' ? { authToken: null } : {}),
     ...(baseURL ? { baseURL } : {})
   })
   const reports: ModelReport[] = []
