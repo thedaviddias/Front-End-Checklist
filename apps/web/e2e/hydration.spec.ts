@@ -33,17 +33,18 @@ test.describe('rule hydration @smoke', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(nextTitle)
     const toc = page.getByRole('navigation', { name: 'Table of contents' })
     await expect(toc).toBeVisible()
+    // Next.js can retain the previous article in a hidden route after navigation.
+    const article = page.locator('article:visible')
+    await expect(article).toHaveCount(1)
+    const expected = await article
+      .locator('h2[id], h3[id]')
+      .evaluateAll(headings => headings.map(heading => `#${heading.id}`))
+    expect(expected.length).toBeGreaterThan(0)
     await expect
-      .poll(async () => {
-        const expected = await page
-          .locator('article h2[id], article h3[id]')
-          .evaluateAll(headings => headings.map(heading => `#${heading.id}`))
-        const actual = await toc
-          .locator('a')
-          .evaluateAll(links => links.map(link => link.getAttribute('href')))
-        return JSON.stringify(actual) === JSON.stringify(expected)
-      })
-      .toBe(true)
+      .poll(() =>
+        toc.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')))
+      )
+      .toEqual(expected)
     expect(errors).toEqual([])
   })
 })
