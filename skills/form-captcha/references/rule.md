@@ -137,7 +137,9 @@ if (website) {
 }
 ```
 
+
 CAPTCHA tokens verified only in the browser (client-side) provide no protection. Bots can bypass client-side checks by directly calling your API, which is why [OWASP's automated threats guidance](https://owasp.org/www-project-automated-threats-to-web-applications/) treats server-side validation as mandatory rather than optional hardening.
+
 
 ## Why It Matters
 
@@ -162,10 +164,13 @@ Combine CAPTCHA with rate limiting to block even bots that solve CAPTCHAs:
 ```typescript
 // Using Upstash Rate Limit (Redis-backed)
 
+
+
 const ratelimit = new Ratelimit({
   redis: Redis.fromEnv(),
   limiter: Ratelimit.slidingWindow(5, '1 m'), // 5 requests per minute per IP
 })
+
 
   const ip = request.headers.get('x-forwarded-for') ?? '127.0.0.1'
   const { success } = await ratelimit.limit(ip)
@@ -196,5 +201,6 @@ const ratelimit = new Ratelimit({
 
 ### Manual Checks
 
+- Check the form with a keyboard and a screen reader. If verification fails or the widget cannot load, confirm the error is announced and the user can retry without re-entering the form.
 - Inspect the final HTTP response or browser behavior to confirm the control is actually enforced.
 - Verify third-party integrations or embeds still work after the restriction is applied.

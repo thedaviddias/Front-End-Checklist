@@ -77,6 +77,9 @@ resources:
   - name: Mozilla Observatory
     url: 'https://observatory.mozilla.org/'
     type: tool
+  - name: TrustCaptcha widget setup and server-side verification
+    url: 'https://docs.trustcomponent.com/captcha/widget/overview/'
+    type: guide
 relatedRules:
   - slug: form-https
     reason: >-
@@ -291,5 +294,6 @@ export async function POST(request: Request) {
 
 ### Manual Checks
 
+- Check the form with a keyboard and a screen reader. If verification fails or the widget cannot load, confirm the error is announced and the user can retry without re-entering the form.
 - Inspect the final HTTP response or browser behavior to confirm the control is actually enforced.
 - Verify third-party integrations or embeds still work after the restriction is applied.
