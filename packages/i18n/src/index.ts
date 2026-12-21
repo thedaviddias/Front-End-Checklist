@@ -2,7 +2,7 @@ import { DEFAULT_CONFIG } from '@repo/config'
 import { loadPreferences, savePreferences } from '@repo/storage'
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
-import { en, es, fr } from './translations'
+import { ar, en, es, fr } from './translations'
 import type { SupportedLocale } from './types'
 import { formatDate, formatRelativeTime, getNativeName, getPlural, isRTL } from './utils'
 
@@ -10,7 +10,8 @@ import { formatDate, formatRelativeTime, getNativeName, getPlural, isRTL } from 
 const resources = {
   en,
   fr,
-  es
+  es,
+  ar
 }
 
 /**

@@ -17,6 +17,30 @@ import {
   isRTL,
   loadTranslations
 } from '../index'
+import { ar, en } from '../translations'
+
+/**
+ * Collect every leaf key path of a translation bundle
+ */
+function collectKeys(bundle: Record<string, unknown>, prefix = ''): string[] {
+  return Object.entries(bundle).flatMap(([key, value]) => {
+    const path = prefix ? `${prefix}.${key}` : key
+    return typeof value === 'object' && value !== null
+      ? collectKeys(value as Record<string, unknown>, path)
+      : [path]
+  })
+}
+
+/**
+ * Collect every leaf string of a translation bundle
+ */
+function collectStrings(bundle: Record<string, unknown>): string[] {
+  return Object.values(bundle).flatMap(value =>
+    typeof value === 'object' && value !== null
+      ? collectStrings(value as Record<string, unknown>)
+      : [String(value)]
+  )
+}
 
 describe('@repo/i18n', () => {
   beforeEach(() => {
@@ -74,6 +98,34 @@ describe('@repo/i18n', () => {
     expect(isRTL('ar')).toBe(true)
     expect(isRTL('en')).toBe(false)
     expect(getPlural(2, 'en')).toBe('other')
+  })
+
+  it('offers Arabic as a complete locale', () => {
+    expect(getAvailableLanguages()).toContain('ar')
+    expect(getNativeName('ar')).toBe('العربية')
+    expect(isRTL('ar')).toBe(true)
+    // The loadTranslations test above adds a runtime 'custom' namespace to en
+    const englishKeys = collectKeys(en).filter(key => !key.startsWith('custom.'))
+    expect(collectKeys(ar).sort()).toEqual(englishKeys.sort())
+    expect(collectStrings(ar)).toHaveLength(133)
+    expect(collectStrings(ar).every(value => value.trim().length > 0)).toBe(true)
+  })
+
+  it('keeps Arabic interpolation placeholders intact', () => {
+    const placeholders = (bundle: Record<string, unknown>) =>
+      collectStrings(bundle)
+        .flatMap(value => value.match(/\{\{\w+\}\}/g) ?? [])
+        .sort()
+    expect(placeholders(ar)).toEqual(placeholders(en))
+  })
+
+  it('selects all six Arabic plural categories', () => {
+    expect(getPlural(0, 'ar')).toBe('zero')
+    expect(getPlural(1, 'ar')).toBe('one')
+    expect(getPlural(2, 'ar')).toBe('two')
+    expect(getPlural(5, 'ar')).toBe('few')
+    expect(getPlural(15, 'ar')).toBe('many')
+    expect(getPlural(100, 'ar')).toBe('other')
   })
 
   it('formats dates and relative time for locales', () => {
