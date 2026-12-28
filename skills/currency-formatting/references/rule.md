@@ -98,18 +98,19 @@ new Intl.NumberFormat('en-US', {
 
 ## Date and Time Formatting
 
-`Intl.DateTimeFormat` handles locale-specific date and time patterns:
+The locale sets the date and time format. Without a `timeZone` option, `Intl.DateTimeFormat` uses the runtime's time zone. These examples use UTC so the same instant shows the same day and time on every device.
 
 ```typescript
 const date = new Date('2025-03-11T14:30:00Z');
 
 // Short date
-new Intl.DateTimeFormat('en-US').format(date); // "3/11/2025"
-new Intl.DateTimeFormat('de-DE').format(date); // "11.3.2025"
-new Intl.DateTimeFormat('ja-JP').format(date); // "2025/3/11"
+new Intl.DateTimeFormat('en-US', { timeZone: 'UTC' }).format(date); // "3/11/2025"
+new Intl.DateTimeFormat('de-DE', { timeZone: 'UTC' }).format(date); // "11.3.2025"
+new Intl.DateTimeFormat('ja-JP', { timeZone: 'UTC' }).format(date); // "2025/3/11"
 
 // Long date with time
 new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'UTC',
   dateStyle: 'long',
   timeStyle: 'short',
 }).format(date); // "11 March 2025 at 14:30"
@@ -169,3 +170,4 @@ const price = new Intl.NumberFormat(userLocale, {
 3. Check that no `Intl.NumberFormat()` or `Intl.DateTimeFormat()` call is missing an explicit locale argument to prevent SSR/client hydration mismatches.
 4. Verify that formatter instances are cached per locale to avoid performance regressions in list views with many formatted values.
 5. Search for `.sort()` on localized strings and confirm locale-aware ordering uses `Intl.Collator` with a defined fallback locale chain.
+6. Run the date example with the device time zone set to `Australia/Sydney`. The UTC example should still show 11 March at 14:30. Without `timeZone`, the same instant falls on 12 March at 01:30 in Sydney.
