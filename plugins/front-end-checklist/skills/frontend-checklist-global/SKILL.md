@@ -159,6 +159,7 @@ Use MCP retrieval instead of trying to recall rules from memory.
 
 ## Conflict Resolution
 
+- If a wrapper reserves space with a stable aspect ratio and the image fills it, dismiss the missing dimensions warning from `review_code` unless the snippet shows a visible layout shift.
 - If decorative-image guidance and dimensions guidance conflict, decorative guidance wins unless the snippet shows visible layout instability.
 - Example zero-issue pattern: `<img src="/divider.svg" alt="" aria-hidden="true">` in an isolated component should not be flagged for alt text or dimensions unless the snippet also shows real layout-shift evidence.
 - If a form is clearly handled client-side with `onSubmit`, do not require traditional server-post `method` or `action` attributes.
