@@ -6,6 +6,7 @@ import { Command } from 'cmdk'
 import Fuse from 'fuse.js'
 import { useRouter } from 'next/navigation'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react'
+import { filterPaletteItem } from '@/components/navigation/filter-palette-item'
 
 interface Rule {
   id: string
@@ -129,6 +130,7 @@ export function CommandPaletteProvider({ children, rules }: CommandPaletteProvid
           {/* Command Dialog */}
           <div className="fixed top-[20%] left-1/2 z-50 w-full max-w-lg -translate-x-1/2 px-4">
             <Command
+              filter={filterPaletteItem}
               className="overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
               loop
             >
@@ -174,6 +176,7 @@ export function CommandPaletteProvider({ children, rules }: CommandPaletteProvid
                   {filteredRules.map(rule => (
                     <Command.Item
                       key={rule.id}
+                      keywords={['rule']}
                       value={`${rule.title} ${rule.primaryCategory}`}
                       onSelect={() => navigateToRule(rule)}
                       className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm hover:bg-background-subtle aria-selected:bg-background-subtle"
