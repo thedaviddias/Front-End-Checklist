@@ -43,15 +43,23 @@ export function Header({ onOpenSearch, githubStars }: HeaderProps) {
     return () => document.removeEventListener('keydown', handleEscape)
   }, [])
 
-  // Prevent body scroll when mobile menu is open
+  // The menu and its toggle are hidden at Tailwind's md breakpoint.
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
+    if (!mobileMenuOpen) return
+
+    const desktop = window.matchMedia('(min-width: 48rem)')
+    /** Release the scroll lock when desktop navigation replaces the mobile menu. */
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileMenuOpen(false)
     }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    desktop.addEventListener('change', closeOnDesktop)
+    closeOnDesktop()
     return () => {
-      document.body.style.overflow = ''
+      desktop.removeEventListener('change', closeOnDesktop)
+      document.body.style.overflow = previousOverflow
     }
   }, [mobileMenuOpen])
 

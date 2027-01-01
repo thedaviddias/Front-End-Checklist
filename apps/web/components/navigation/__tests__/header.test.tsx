@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { Header } from '@/components/navigation/header'
 import { useScrollDirection } from '@/hooks/use-scroll-direction'
 
@@ -89,6 +89,27 @@ describe('Header', () => {
       label: 'desktop_search',
       location: 'header'
     })
+  })
+
+  it('releases the scroll lock when switching to desktop navigation', () => {
+    const desktop = Object.assign(new EventTarget(), window.matchMedia('(min-width: 48rem)'), {
+      addEventListener: EventTarget.prototype.addEventListener,
+      removeEventListener: EventTarget.prototype.removeEventListener,
+      dispatchEvent: EventTarget.prototype.dispatchEvent,
+      matches: false
+    })
+    jest.spyOn(window, 'matchMedia').mockReturnValue(desktop)
+    render(<Header {...defaultProps} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+    expect(document.body.style.overflow).toBe('hidden')
+
+    desktop.matches = true
+    act(() => {
+      desktop.dispatchEvent(new Event('change'))
+    })
+
+    expect(document.body.style.overflow).toBe('')
+    expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument()
   })
 
   it('closes mobile menu on Escape key', () => {
