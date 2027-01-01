@@ -6,6 +6,7 @@ import { Command } from 'cmdk'
 import Fuse from 'fuse.js'
 import { useRouter } from 'next/navigation'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react'
+import { isPaletteShortcut } from '@/components/navigation/palette-shortcut'
 
 interface Rule {
   id: string
@@ -83,7 +84,7 @@ export function CommandPaletteProvider({ children, rules }: CommandPaletteProvid
   useEffect(() => {
     /** Toggles the palette on Cmd/Ctrl+K and closes on Escape. */
     const down = (e: KeyboardEvent) => {
-      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+      if (isPaletteShortcut(e)) {
         e.preventDefault()
         setIsOpen(open => !open)
       }
